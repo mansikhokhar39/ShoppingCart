@@ -1,0 +1,35 @@
+.orders-page {
+  padding: 30px;
+  background: #f8fafc;
+  min-height: calc(100vh - 60px);
+}
+
+.orders-page h2 {
+  margin-bottom: 25px;
+  font-size: 26px;
+}
+
+.order-card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.order-card h4 {
+  margin-bottom: 12px;
+  color: #334155;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px dashed #e2e8f0;
+  font-size: 15px;
+}
+
+.order-item:last-child {
+  border-bottom: none;
+}

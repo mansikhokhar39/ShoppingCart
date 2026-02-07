@@ -1,25 +1,44 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { Component } from "react";
+import { Switch, Route, Redirect } from "react-router-dom";
+import Login from "./components/Login";
+import Items from "./components/Items";
+import Navbar from "./components/Navbar";
+import Cart from "./components/Cart"; // 
+import Orders from "./components/Orders"; //
+import "./App.css";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+class App extends Component {
+  isLoggedIn = () => {
+    return Boolean(localStorage.getItem("token"));
+  };
+
+  render() {
+    return (
+      <div className="app">
+        {this.isLoggedIn() && <Navbar />}
+
+        <Switch>
+          <Route exact path="/">
+            {this.isLoggedIn() ? <Redirect to="/items" /> : <Login />}
+          </Route>
+
+          <Route path="/items">
+            {this.isLoggedIn() ? <Items /> : <Redirect to="/" />}
+          </Route>
+
+        
+          <Route path="/cart">
+            {this.isLoggedIn() ? <Cart /> : <Redirect to="/" />}
+          </Route>
+
+          <Route path="/orders">
+            {this.isLoggedIn() ? <Orders /> : <Redirect to="/" />}
+          </Route>
+
+        </Switch>
+      </div>
+    );
+  }
 }
 
 export default App;
